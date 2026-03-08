@@ -1,0 +1,104 @@
+# Healthcare CRM Pipeline — Cursor Rules
+
+## Project Overview
+
+Enterprise-grade healthcare CRM data pipeline. Maintain professional software engineering standards suitable for corporate data architecture.
+
+---
+
+## Toolchain
+
+- **Python**: 3.12
+- **Package Manager**: uv (dependency and environment management)
+- **Linting & Formatting**: Ruff (lint + format)
+
+```bash
+# Add dependency
+uv add <package>
+
+# Sync / install
+uv sync
+
+# Lint
+uv run ruff check .
+
+# Format
+uv run ruff format .
+```
+
+---
+
+## Type Hints (PEP 484)
+
+- Use **strict type hints** on all functions, methods, and module-level variables.
+- Annotate parameters, return types, and public attributes.
+- Use `typing` types: `Optional`, `Union`, `Sequence`, `Mapping`, `TypedDict`, `Protocol`, etc.
+- Prefer `X | None` over `Optional[X]` where Python 3.10+ syntax is allowed.
+
+```python
+# BAD — untyped
+def process_record(data):
+    return data["id"]
+
+# GOOD
+def process_record(data: dict[str, Any]) -> str:
+    return str(data["id"])
+
+# Prefer explicit return types
+def get_config() -> dict[str, str | int]:
+    ...
+```
+
+---
+
+## Code Style
+
+- **Readability**: Clear naming, small functions, single responsibility.
+- **Explicitness**: Avoid magic values; use named constants or enums.
+- **Strong typing**: No untyped `Any` unless required for interoperability.
+- **No shortcuts**: Avoid unclear abbreviations, dense one-liners, or implicit behavior.
+
+```python
+# BAD — magic values
+if status == 3:
+    ...
+
+# GOOD
+ACTIVE = 3
+if status == ACTIVE:
+    ...
+
+# BAD — untyped, vague
+def x(a, b): return a + b
+
+# GOOD
+def add_counts(a: int, b: int) -> int:
+    """Add two count values."""
+    return a + b
+```
+
+---
+
+## Conventional Commits
+
+Format: `<type>(<scope>): <description>`
+
+**Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`
+
+**Examples:**
+```
+feat(extract): add CSV source connector
+fix(load): handle null patient IDs
+docs: update README with setup steps
+refactor(pipeline): extract config validation
+```
+
+---
+
+## General Guidelines
+
+1. **Constants**: UPPER_SNAKE_CASE for module-level constants.
+2. **Docstrings**: Use for public APIs (Google or NumPy style).
+3. **Error handling**: Use specific exceptions; avoid bare `except:`.
+4. **Testing**: Add tests for new logic; prefer pytest.
+5. **Security**: Do not hardcode secrets; use environment variables or secret managers.
